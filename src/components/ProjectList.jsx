@@ -1,10 +1,18 @@
 import ProjectCard from "./ProjectCard";
 
-const ProjectList = () => {
+const ProjectList = ({ projects, onEdit, onDelete }) => {
   return (
     <>
-      <div id="projectsGrid" class="space-y-3.5 sm:space-y-4">
-        <ProjectCard />
+      <div id="projectsGrid" className="space-y-3.5 sm:space-y-4">
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.id}
+            {...project}
+            project={project}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        ))}
       </div>
     </>
   );

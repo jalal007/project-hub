@@ -1,66 +1,122 @@
-const ProjectForm = () => {
+import { useState } from "react";
+const initialForm = {
+  projectName: "",
+  clientName: "",
+  projectUrl: "",
+  category: "",
+  budget: "",
+};
+const ProjectForm = ({ onSave, projectToUpdate, setProjectToUpdate }) => {
+  const [project, setProjet] = useState(
+    projectToUpdate || {
+      id: crypto.randomUUID(),
+      projectName: "",
+      clientName: "",
+      projectUrl: "",
+      category: "",
+      budget: "",
+    },
+  );
+  const [errors, setErrors] = useState({});
+  const [isAdd, setIsAdd] = useState(Object.is(projectToUpdate, null));
+
+  const handleChange = (e) => {
+    const name = e.target.name;
+    let value = e.target.value;
+    setProjet({
+      ...project,
+      [name]: value,
+    });
+
+    setErrors({
+      ...errors,
+      [name]: "",
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave(project, isAdd);
+    setProjet({
+      projectName: "",
+      clientName: "",
+      projectUrl: "",
+      category: "",
+      budget: "",
+    });
+  };
+
+  const clearForm = () => {
+    setProjet(initialForm);
+    setErrors({});
+    setProjectToUpdate(null);
+  };
+
   return (
-    <aside class="lg:col-span-4 w-full lg:sticky lg:top-20">
-      <div class="bg-[#121215] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
-        <div class="flex items-center justify-between pb-4 border-b border-zinc-800/80 mb-5">
+    <aside className="lg:col-span-4 w-full lg:sticky lg:top-20">
+      <div className="bg-[#121215] border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <div className="flex items-center justify-between pb-4 border-b border-zinc-800/80 mb-5">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
               <h3
                 id="formTitle"
-                class="text-sm sm:text-base font-bold text-white uppercase tracking-tight"
+                className="text-sm sm:text-base font-bold text-white uppercase tracking-tight"
               >
-                Create Project
+                {isAdd ? "Create Project" : "Edit Project"}
               </h3>
             </div>
-            <p id="formSubtitle" class="text-xs text-zinc-400 mt-0.5">
+            <p id="formSubtitle" className="text-xs text-zinc-400 mt-0.5">
               Enter details to add a new project
             </p>
           </div>
 
           <span
             id="formModeBadge"
-            class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700"
+            className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700"
           >
             New Entry
           </span>
         </div>
 
         <form
+          onSubmit={handleSubmit}
           id="projectForm"
-          onsubmit="handleFormSubmit(event)"
-          class="space-y-3.5 sm:space-y-4"
+          className="space-y-3.5 sm:space-y-4"
         >
           <input type="hidden" id="editProjectId" value="" />
 
           <div>
             <label
-              for="projectName"
-              class="block text-xs font-medium text-zinc-300 mb-1"
+              htmlFor="projectName"
+              className="block text-xs font-medium text-zinc-300 mb-1"
             >
-              Project Name <span class="text-rose-400">*</span>
+              Project Name <span className="text-rose-400">*</span>
             </label>
             <input
               type="text"
               id="projectName"
+              name="projectName"
+              value={project.projectName}
+              onChange={handleChange}
               placeholder="e.g. NextGen SaaS Dashboard"
-              class="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all"
+              className="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all"
               required
             />
             <p
               id="errorProjectName"
-              class="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
+              className="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
             >
               <svg
-                class="w-3.5 h-3.5 shrink-0"
+                className="w-3.5 h-3.5 shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
                   d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 ></path>
               </svg>
@@ -70,32 +126,35 @@ const ProjectForm = () => {
 
           <div>
             <label
-              for="clientName"
-              class="block text-xs font-medium text-zinc-300 mb-1"
+              htmlFor="clientName"
+              className="block text-xs font-medium text-zinc-300 mb-1"
             >
-              Client Name <span class="text-rose-400">*</span>
+              Client Name <span className="text-rose-400">*</span>
             </label>
             <input
               type="text"
               id="clientName"
+              name="clientName"
+              value={project.clientName}
+              onChange={handleChange}
               placeholder="e.g. Acme Global Tech"
-              class="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all"
+              className="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all"
               required
             />
             <p
               id="errorClientName"
-              class="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
+              className="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
             >
               <svg
-                class="w-3.5 h-3.5 shrink-0"
+                className="w-3.5 h-3.5 shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
                   d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 ></path>
               </svg>
@@ -105,32 +164,35 @@ const ProjectForm = () => {
 
           <div>
             <label
-              for="projectUrl"
-              class="block text-xs font-medium text-zinc-300 mb-1"
+              htmlFor="projectUrl"
+              className="block text-xs font-medium text-zinc-300 mb-1"
             >
-              Project URL <span class="text-rose-400">*</span>
+              Project URL <span className="text-rose-400">*</span>
             </label>
             <input
               type="url"
               id="projectUrl"
+              name="projectUrl"
+              value={project.projectUrl}
+              onChange={handleChange}
               placeholder="https://client-project.com"
-              class="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all font-mono-code"
+              className="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all font-mono-code"
               required
             />
             <p
               id="errorProjectUrl"
-              class="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
+              className="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
             >
               <svg
-                class="w-3.5 h-3.5 shrink-0"
+                className="w-3.5 h-3.5 shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
                   d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 ></path>
               </svg>
@@ -140,18 +202,21 @@ const ProjectForm = () => {
 
           <div>
             <label
-              for="category"
-              class="block text-xs font-medium text-zinc-300 mb-1"
+              htmlFor="category"
+              className="block text-xs font-medium text-zinc-300 mb-1"
             >
-              Category <span class="text-rose-400">*</span>
+              Category <span className="text-rose-400">*</span>
             </label>
-            <div class="relative">
+            <div className="relative">
               <select
                 id="category"
-                class="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all appearance-none cursor-pointer"
+                name="category"
+                value={project.category}
+                onChange={handleChange}
+                className="w-full px-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all appearance-none cursor-pointer"
                 required
               >
-                <option value="" disabled selected>
+                <option value="" disabled>
                   Select category...
                 </option>
                 <option value="Web Development">Web Development</option>
@@ -161,17 +226,17 @@ const ProjectForm = () => {
                 <option value="AI & ML">AI & Machine Learning</option>
                 <option value="Branding & Growth">Branding & Growth</option>
               </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-zinc-400">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-zinc-400">
                 <svg
-                  class="w-4 h-4"
+                  className="w-4 h-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
                   <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
                     d="M19 9l-7 7-7-7"
                   ></path>
                 </svg>
@@ -179,18 +244,18 @@ const ProjectForm = () => {
             </div>
             <p
               id="errorCategory"
-              class="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
+              className="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
             >
               <svg
-                class="w-3.5 h-3.5 shrink-0"
+                className="w-3.5 h-3.5 shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
                   d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 ></path>
               </svg>
@@ -200,38 +265,41 @@ const ProjectForm = () => {
 
           <div>
             <label
-              for="budget"
-              class="block text-xs font-medium text-zinc-300 mb-1"
+              htmlFor="budget"
+              className="block text-xs font-medium text-zinc-300 mb-1"
             >
-              Unit Budget ($ USD) <span class="text-rose-400">*</span>
+              Unit Budget ($ USD) <span className="text-rose-400">*</span>
             </label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-500 font-mono-code text-xs">
+            <div className="relative">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-500 font-mono-code text-xs">
                 $
               </span>
               <input
                 type="number"
                 id="budget"
+                name="budget"
+                value={project.budget}
+                onChange={handleChange}
                 step="any"
                 placeholder="5000"
-                class="w-full pl-7 pr-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all font-mono-code"
+                className="w-full pl-7 pr-3 py-2 sm:py-2.5 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all font-mono-code"
                 required
               />
             </div>
             <p
               id="errorBudget"
-              class="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
+              className="hidden text-[11px] text-rose-400 mt-1 flex items-center gap-1"
             >
               <svg
-                class="w-3.5 h-3.5 shrink-0"
+                className="w-3.5 h-3.5 shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
                   d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 ></path>
               </svg>
@@ -239,33 +307,35 @@ const ProjectForm = () => {
             </p>
           </div>
 
-          <div class="pt-3 flex items-center gap-2.5">
+          <div className="pt-3 flex items-center gap-2.5">
             <button
               type="submit"
               id="submitBtn"
-              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-2.5 text-xs font-semibold rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 shadow-sm active:scale-98 transition-all cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-2.5 text-xs font-semibold rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 shadow-sm active:scale-98 transition-all cursor-pointer"
             >
               <svg
-                class="w-4 h-4"
+                className="w-4 h-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2.5"
                   d="M12 4v16m8-8H4"
                 ></path>
               </svg>
-              <span id="submitBtnText">Add Project</span>
+              <span id="submitBtnText">
+                {isAdd ? "Add Project" : "Update Project"}
+              </span>
             </button>
 
             <button
               type="button"
-              onclick="clearForm()"
               id="clearBtn"
-              class="px-3.5 py-2 sm:py-2.5 text-xs font-medium rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all cursor-pointer"
+              onClick={clearForm}
+              className="px-3.5 py-2 sm:py-2.5 text-xs font-medium rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all cursor-pointer"
             >
               Clear
             </button>
@@ -274,8 +344,7 @@ const ProjectForm = () => {
           <button
             type="button"
             id="cancelEditBtn"
-            onclick="cancelEditMode()"
-            class="hidden w-full text-center text-xs text-zinc-400 hover:text-zinc-200 py-1 transition-colors"
+            className="hidden w-full text-center text-xs text-zinc-400 hover:text-zinc-200 py-1 transition-colors"
           >
             Cancel Edit Mode
           </button>
