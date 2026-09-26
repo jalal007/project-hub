@@ -77,7 +77,6 @@ src/
 │ ├── ProjectList.jsx
 │ ├── ProjectCard.jsx
 │ └── EmptyState.jsx
-│
 ├── data.js
 ├── App.jsx
 ├── main.jsx
@@ -105,7 +104,7 @@ npm run build
 
 ---
 
-## 🎯 Assignment Requirements Covered
+## 🎯 Requirements Covered
 
 - Create Project
 - Edit Project
@@ -129,5 +128,4 @@ npm run build
 ## 👨‍💻 Author
 
 **Jalal Ahamad**
-
-Senior Frontend Developer
+Frontend Developer
