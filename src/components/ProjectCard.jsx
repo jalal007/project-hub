@@ -7,11 +7,25 @@ const ProjectCard = ({
   quantity,
   status,
   project,
+  projects,
   favorite,
   onEdit,
   onDelete,
-  onFav,
+  setProjects,
 }) => {
+  const total = project.budget * project.quantity;
+  const updateProject = (updatedData) => {
+    const updatedProjects = projects.map((item) =>
+      item.id === project.id ? { ...item, ...updatedData } : item,
+    );
+    setProjects(updatedProjects);
+  };
+  const toggleFavorite = () => {
+    updateProject({
+      favorite: !favorite,
+    });
+  };
+
   return (
     <>
       <article className="project-card bg-[#121215] border border-zinc-800 hover:border-zinc-700 rounded-2xl p-4 sm:p-5 transition-all relative group shadow-sm">
@@ -34,7 +48,7 @@ const ProjectCard = ({
             <button
               className="favorite-btn p-1.5 rounded-lg text-amber-400 hover:bg-zinc-800 transition-colors cursor-pointer"
               title="Favorite"
-              onClick={onFav}
+              onClick={toggleFavorite}
             >
               {favorite ? "★" : "☆"}
             </button>

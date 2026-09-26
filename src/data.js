@@ -1,4 +1,4 @@
-const projects = [
+const defaultProjects = [
   {
     id: 1,
     projectName: "E-Commerce Platform Redesign",
@@ -23,4 +23,4 @@ const projects = [
   },
 ];
 
-export default projects;
+export default defaultProjects;
