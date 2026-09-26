@@ -67,6 +67,7 @@ Live link: https://rnext-assignment-2-jalal.vercel.app/
 
 ## 📁 Folder Structure
 
+```text
 src/
 ├── components/
 │ ├── Header.jsx
@@ -77,10 +78,12 @@ src/
 │ ├── ProjectList.jsx
 │ ├── ProjectCard.jsx
 │ └── EmptyState.jsx
+|
 ├── data.js
 ├── App.jsx
 ├── main.jsx
 └── index.css
+```
 
 ---
 
