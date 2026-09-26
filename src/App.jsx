@@ -7,35 +7,72 @@ import ProjectSummary from "./components/ProjectSummary";
 import SearchBar from "./components/SearchBar";
 
 import { useState } from "react";
-import initialProjects from "./data";
-
+import { initialProjects } from "./data.js";
+const emptyForm = {
+  projectName: "",
+  clientName: "",
+  projectUrl: "",
+  category: "",
+  budget: "",
+};
 function App() {
   const [projects, setProjects] = useState(initialProjects);
-  const [editingProject, setEditingProject] = useState(null);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("ALL");
+  const [status, setStatus] = useState("ALL");
+  const [sort, setSort] = useState("default");
+  const [favoriteOnly, setFavoriteOnly] = useState(false);
+  const [formData, setFormData] = useState(emptyForm);
+  const [editingId, setEditingId] = useState(null);
+  const [errors, setErrors] = useState({});
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100">
       <Header />
 
       <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
-        <ProjectSummary />
+        <ProjectSummary projects={projects} />
 
         <div className="grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4">
             <ProjectForm
               projects={projects}
               setProjects={setProjects}
-              editingProject={editingProject}
-              setEditingProject={setEditingProject}
+              formData={formData}
+              setFormData={setFormData}
+              editingId={editingId}
+              setEditingId={setEditingId}
+              errors={errors}
+              setErrors={setErrors}
+              emptyForm={emptyForm}
             />
           </div>
 
           <div className="lg:col-span-8 space-y-5">
-            <SearchBar />
+            <SearchBar search={search} setSearch={setSearch} />
 
-            <FilterBar />
+            <FilterBar
+              category={category}
+              setCategory={setCategory}
+              status={status}
+              setStatus={setStatus}
+              sort={sort}
+              setSort={setSort}
+              favoriteOnly={favoriteOnly}
+              setFavoriteOnly={setFavoriteOnly}
+            />
 
-            <ProjectList />
+            <ProjectList
+              projects={projects}
+              setProjects={setProjects}
+              search={search}
+              category={category}
+              status={status}
+              sort={sort}
+              favoriteOnly={favoriteOnly}
+              setEditingId={setEditingId}
+              setFormData={setFormData}
+            />
           </div>
         </div>
       </main>

@@ -1,4 +1,4 @@
-const defaultProjects = [
+export const initialProjects = [
   {
     id: 1,
     projectName: "E-Commerce Platform Redesign",
@@ -7,8 +7,8 @@ const defaultProjects = [
     category: "Web Development",
     budget: 12500,
     quantity: 3,
-    status: "Completed",
-    favorite: true,
+    status: "Pending",
+    favorite: false,
   },
   {
     id: 2,
@@ -23,4 +23,10 @@ const defaultProjects = [
   },
 ];
 
-export default defaultProjects;
+export const getDomain = (url) => {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+};
