@@ -48,19 +48,25 @@ function App() {
             />
           </div>
 
-          <div className="lg:col-span-8 space-y-5">
-            <SearchBar search={search} setSearch={setSearch} />
+          <div className="lg:col-span-8 w-full space-y-4 sm:space-y-6">
+            <div className="bg-[#121215] border border-zinc-800 rounded-2xl p-4 space-y-3 shadow-sm">
+              <SearchBar
+                search={search}
+                setSearch={setSearch}
+                projects={projects}
+              />
 
-            <FilterBar
-              category={category}
-              setCategory={setCategory}
-              status={status}
-              setStatus={setStatus}
-              sort={sort}
-              setSort={setSort}
-              favoriteOnly={favoriteOnly}
-              setFavoriteOnly={setFavoriteOnly}
-            />
+              <FilterBar
+                category={category}
+                setCategory={setCategory}
+                status={status}
+                setStatus={setStatus}
+                sort={sort}
+                setSort={setSort}
+                favoriteOnly={favoriteOnly}
+                setFavoriteOnly={setFavoriteOnly}
+              />
+            </div>
 
             <ProjectList
               projects={projects}

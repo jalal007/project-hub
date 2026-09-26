@@ -66,8 +66,20 @@ function ProjectCard({
           <span className="px-2 py-0.5 text-[11px] font-medium rounded-md bg-violet-500/10 text-violet-400 border border-violet-500/20">
             {project.category}
           </span>
-          <span className="status-indicator px-2 py-0.5 text-[11px] font-medium rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 inline-flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span
+            className={`status-indicator px-2 py-0.5 text-[11px] font-medium rounded-md border inline-flex items-center gap-1 ${
+              project.status === "Completed"
+                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                project.status === "Completed"
+                  ? "bg-emerald-400"
+                  : "bg-amber-400"
+              }`}
+            ></span>
             <span>{project.status}</span>
           </span>
         </div>
@@ -191,14 +203,14 @@ function ProjectCard({
 
         <button
           onClick={toggleStatus}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border border-zinc-800 bg-zinc-950 hover:bg-zinc-900 text-zinc-300 hover:text-white transition-all cursor-pointer"
           title="Toggle status"
         >
           <span>
             {project.status === "Completed" ? "Mark Pending" : "Mark Complete"}
           </span>
           <svg
-            className="w-3.5 h-3.5 text-emerald-400"
+            className="w-3.5 h-3.5 text-zinc-400"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -206,8 +218,8 @@ function ProjectCard({
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth="2.5"
-              d="M5 13l4 4L19 7"
+              strokeWidth="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
             ></path>
           </svg>
         </button>

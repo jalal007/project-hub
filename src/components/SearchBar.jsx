@@ -1,4 +1,4 @@
-const SearchBar = () => {
+function SearchBar({ search, setSearch, projects }) {
   return (
     <>
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
@@ -20,28 +20,19 @@ const SearchBar = () => {
           </span>
           <input
             type="text"
-            id="searchProjects"
-            placeholder="Search by project name or domain..."
+            placeholder="Search project..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-9 pr-8 py-2 text-xs bg-zinc-950 border border-zinc-800 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400/20 transition-all"
           />
-          <button
-            id="clearSearchBtn"
-            className="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          {search && (
+            <button
+              onClick={() => setSearch("")}
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-500 hover:text-zinc-300"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              ></path>
-            </svg>
-          </button>
+              Clear
+            </button>
+          )}
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
@@ -50,12 +41,12 @@ const SearchBar = () => {
             id="displayedCount"
             className="text-xs font-bold font-mono-code px-2.5 py-1 bg-zinc-800 text-zinc-200 border border-zinc-700 rounded-lg"
           >
-            4 of 4
+            {projects.length}
           </span>
         </div>
       </div>
     </>
   );
-};
+}
 
 export default SearchBar;
