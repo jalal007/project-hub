@@ -1,16 +1,133 @@
-# React + Vite
+# 🚀 ProjectHub — React Project Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Project Management Dashboard built with **React JS**. Users can create, edit, delete, search, filter, sort and manage projects dynamically while the Project Summary updates in real time.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📸 Demo / Screenshot
 
-## React Compiler
+Live link: https://rnext-assignment-2-jalal.vercel.app/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![ProjectHub Dashboard](./screenshot.png)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Features
+
+### Project Management
+
+- Create new project
+- Edit existing project
+- Delete project
+- Clear form
+- Field level validation
+
+### Validation
+
+- Required field validation
+- Valid URL validation
+- Budget validation
+- Error message beside each field
+
+### Project Actions
+
+- Increase / decrease quantity
+- Dynamic total budget calculation
+- Mark as Completed / Pending
+- Favorite / Unfavorite project
+
+### Search, Sort & Filter
+
+- Search by Project Name
+- Case insensitive search
+- Filter by Category
+- Filter by Status
+- Sort by Name (A-Z / Z-A)
+- Sort by Budget (Low-High / High-Low)
+- All operations work together
+
+### Dashboard Summary
+
+- Total Projects
+- Pending Projects
+- Completed Projects
+- Total Budget
+- Auto updates after every change
+
+---
+
+## 🛠 Technologies
+
+- React JS
+- JavaScript (ES6+)
+- Tailwind CSS
+- Vite
+
+---
+
+## 📁 Folder Structure
+
+src/
+├── components/
+│ ├── Header.jsx
+│ ├── ProjectSummary.jsx
+│ ├── ProjectForm.jsx
+│ ├── SearchBar.jsx
+│ ├── FilterBar.jsx
+│ ├── ProjectList.jsx
+│ ├── ProjectCard.jsx
+│ └── EmptyState.jsx
+│
+├── data.js
+├── App.jsx
+├── main.jsx
+└── index.css
+
+---
+
+## ⚙️ Installation
+
+```bash
+npm install
+```
+
+Run development server:
+
+```bash
+npm run dev
+```
+
+Build production:
+
+```bash
+npm run build
+```
+
+---
+
+## 🎯 Assignment Requirements Covered
+
+- Create Project
+- Edit Project
+- Delete Project
+- Field Level Validation
+- URL Validation
+- Budget Validation
+- Clear Form
+- Quantity Controller
+- Favorite Toggle
+- Pending / Completed Status
+- Search
+- Sort
+- Category Filter
+- Status Filter
+- Not Found UI
+- Dynamic Project Summary
+
+---
+
+## 👨‍💻 Author
+
+**Jalal Ahamad**
+
+Senior Frontend Developer
