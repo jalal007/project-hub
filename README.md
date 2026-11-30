@@ -1,4 +1,4 @@
-# 🚀 ProjectHub — React Project Management Dashboard
+# 🚀 ProjectHub — Project Management Dashboard
 
 A modern Project Management Dashboard built with **React JS**. Users can create, edit, delete, search, filter, sort and manage projects dynamically while the Project Summary updates in real time.
 
@@ -6,7 +6,7 @@ A modern Project Management Dashboard built with **React JS**. Users can create,
 
 ## 📸 Demo / Screenshot
 
-Live link: https://rnext-assignment-2-jalal.vercel.app/
+**Live Demo:** [https://projecthub-jalal.vercel.app/](https://projecthub-jalal.vercel.app/) 
 
 ![ProjectHub Dashboard](./screenshot.png)
 
@@ -131,4 +131,11 @@ npm run build
 ## 👨‍💻 Author
 
 **Jalal Ahamad**
-Frontend Developer
+
+Senior Software Engineer (Frontend)
+
+GitHub: [@jalal007](https://github.com/jalal007)
+
+---
+
+⭐ If you find CareerHub useful, consider giving this repository a star!
