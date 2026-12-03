@@ -8,11 +8,9 @@ const Footer = () => {
             alt="Project Hub"
             className="w-4 h-4 opacity-70"
           />
-          <span className="font-medium text-zinc-400">
-            Batch 5 — Project Hub
-          </span>
+          <span className="font-medium text-zinc-400">Project Hub</span>
         </div>
-        <p>Copyright ©2026 Learn with Sumit • All rights reserved.</p>
+        <p>Copyright ©2026 • All rights reserved.</p>
       </div>
     </footer>
   );

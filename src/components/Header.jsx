@@ -13,9 +13,6 @@ const Header = () => {
               <span className="text-base sm:text-lg font-bold tracking-tight text-white">
                 Project<span className="text-blue-500 font-extrabold">Hub</span>
               </span>
-              <span className="hidden sm:inline-block text-[10px] font-medium tracking-wide uppercase px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
-                Studio
-              </span>
             </div>
           </a>
 
